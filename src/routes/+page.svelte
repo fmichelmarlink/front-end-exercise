@@ -5,6 +5,7 @@
   import { installationStore } from "../shared/stores/installation";
 
   let errorMessage = "";
+  let isInstallationConfigValid = false;
 
   /**
    * @param {{ device: string, product: string }} param0
@@ -21,10 +22,18 @@
       })
       .then(
         /**
-         * @param {{ data: any }} response
+         * @param {{ data: {message: string, isCompatible: boolean} }} response
          */
         (response) => {
-          console.log("compatibility:", response.data);
+          if (response.data.isCompatible) {
+            errorMessage = "";
+            isInstallationConfigValid = true;
+          } else {
+            errorMessage =
+              response.data.message ||
+              "The selected device and product are not compatible.";
+            isInstallationConfigValid = false;
+          }
         }
       )
       .catch(
@@ -81,8 +90,7 @@
   }
 
   $: if ($installationStore) {
-    createInstallation({
-      installation: $installationStore.name,
+    validateInstallationConfig({
       device: $installationStore.device,
       product: $installationStore.product,
     });
