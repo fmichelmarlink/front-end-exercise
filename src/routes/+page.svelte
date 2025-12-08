@@ -94,32 +94,33 @@
   Europe. Explorez nos services et découvrez comment nous connectons les gens à
   travers le continent.
 </p>
-<div class="provisioning-result">
-  {#if $installationStore}
-    Installation créée avec succès :
-    <ul>
-      <li>Installation: {$installationStore.name}</li>
-      <li>Device: {$installationStore.device}</li>
-      <li>Product: {$installationStore.product}</li>
-    </ul>
-  {/if}
-</div>
 <div class="provisioning-section">
   <ProvisioningForm on:formCompleted={handleProvision} />
   <MessageBanner>
     Créez votre première connexion wan web grâce au provisioning form ci-dessous
   </MessageBanner>
 </div>
-<div>
+<div class="mt-4">
   <button class="border border-blue-700 py-2 px-4">Create</button>
-  {#if errorMessage}
-    <MessageBanner type="error">{errorMessage}</MessageBanner>
-  {/if}
 </div>
+{#if errorMessage}
+  <MessageBanner type="error">{errorMessage}</MessageBanner>
+{/if}
+{#if $installationStore}
+  <div class="provisioning-result mt-4 border border-slate-700 p-4">
+    <span class="font-bold">Installation créée avec succès :</span>
+    <ul>
+      <li>Installation: {$installationStore.name}</li>
+      <li>Device: {$installationStore.device}</li>
+      <li>Product: {$installationStore.product}</li>
+    </ul>
+  </div>
+{/if}
 
 <style>
   .provisioning-section {
     display: flex;
     margin-top: 1.5rem;
+    flex-direction: column-reverse;
   }
 </style>
