@@ -6,6 +6,10 @@
 
   let errorMessage = "";
   let isInstallationConfigValid = false;
+  /**
+   * @type {{ name: string, device: string, product: string } | null}
+   */
+  let createdInstallation = null;
 
   /**
    * @param {{ device: string, product: string }} param0
@@ -65,7 +69,7 @@
          * @param {{ data: any }} response
          */
         (response) => {
-          console.log("Provisioning successful:", response.data);
+          createdInstallation = response.data.installation;
         }
       )
       .catch(
@@ -109,18 +113,28 @@
   </MessageBanner>
 </div>
 <div class="mt-4">
-  <button class="border border-blue-700 py-2 px-4">Create</button>
+  {#if $installationStore && isInstallationConfigValid}
+    <button
+      class="border border-blue-700 py-2 px-4"
+      on:click={() =>
+        createInstallation({
+          installation: $installationStore.name,
+          device: $installationStore.device,
+          product: $installationStore.product,
+        })}>Create</button
+    >
+  {/if}
 </div>
 {#if errorMessage}
   <MessageBanner type="error">{errorMessage}</MessageBanner>
 {/if}
-{#if $installationStore}
+{#if $installationStore && isInstallationConfigValid && createdInstallation}
   <div class="provisioning-result mt-4 border border-slate-700 p-4">
     <span class="font-bold">Installation créée avec succès :</span>
     <ul>
-      <li>Installation: {$installationStore.name}</li>
-      <li>Device: {$installationStore.device}</li>
-      <li>Product: {$installationStore.product}</li>
+      <li>Installation: {createdInstallation.name}</li>
+      <li>Device: {createdInstallation.device}</li>
+      <li>Product: {createdInstallation.product}</li>
     </ul>
   </div>
 {/if}
